@@ -13,6 +13,7 @@ import importlib.util
 from contextlib import redirect_stdout
 import mcp.types as types
 from mcp.server import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 from cognee.modules.storage.utils import JSONEncoder
 from starlette.responses import JSONResponse
 from starlette.middleware import Middleware
@@ -37,7 +38,12 @@ except ModuleNotFoundError:
     )
 
 
-mcp = FastMCP("Cognee")
+mcp = FastMCP(
+    "Cognee",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=False,
+    )
+)
 
 logger = get_logger()
 
