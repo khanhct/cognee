@@ -41,6 +41,7 @@ services:
       - LOG_LEVEL=INFO
       - TRANSPORT_MODE=sse
       - API_URL=http://cognee:8000
+      - MCP_ENABLE_DNS_REBINDING_PROTECTION=false
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

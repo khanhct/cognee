@@ -38,10 +38,15 @@ except ModuleNotFoundError:
     )
 
 
+def _env_bool(name: str, default: bool = False) -> bool:
+    val = os.environ.get(name, str(default)).lower()
+    return val in ("true", "1", "yes")
+
+
 mcp = FastMCP(
     "Cognee",
     transport_security=TransportSecuritySettings(
-        enable_dns_rebinding_protection=False,
+        enable_dns_rebinding_protection=_env_bool("MCP_ENABLE_DNS_REBINDING_PROTECTION", default=False),
     )
 )
 
